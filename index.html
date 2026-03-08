@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для тебе, на 8 березня 💖</title>
+  <style>
+    :root {
+      --bg1: #120814;
+      --bg2: #2b1037;
+      --bg3: #4d1f58;
+      --card: rgba(255,255,255,0.1);
+      --line: rgba(255,255,255,0.16);
+      --text: #fff7fb;
+      --muted: #f4d9e8;
+      --accent: #ff7eb6;
+      --accent-2: #ffd166;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Inter, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255,126,182,0.22), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(255,209,102,0.18), transparent 24%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      top: -60px;
+      left: -60px;
+      background: #ff5ca8;
+    }
+
+    body::after {
+      right: -90px;
+      bottom: -90px;
+      background: #ffd166;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(255,255,255,0.18);
+      animation: floatUp linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      to {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 60px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-text {
+      padding: 38px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6vw, 68px);
+      line-height: 0.98;
+      margin: 0 0 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff, #ffd6e8, #ffd166);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      font-size: clamp(16px, 2.3vw, 20px);
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 22px;
+    }
+
+    .hero-note {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff5fb;
+    }
+
+    .note-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,126,182,0.18);
+      flex: 0 0 auto;
+      font-size: 17px;
+    }
+
+    .hero-photo {
+      padding: 14px;
+      display: flex;
+      align-items: stretch;
+      min-height: 100%;
+    }
+
+    .hero-photo-frame {
+      width: 100%;
+      min-height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-photo-frame .overlay {
+      position: absolute;
+      inset: auto 14px 14px 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.45));
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .section {
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .section h2 {
+      margin: 0 0 16px;
+      font-size: clamp(24px, 4vw, 38px);
+      letter-spacing: -0.03em;
+    }
+
+    .love-text {
+      font-size: clamp(17px, 2.2vw, 20px);
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .promise {
+      padding: 22px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .promise::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,255,255,0.12), transparent 35%);
+      pointer-events: none;
+    }
+
+    .promise .num {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      background: rgba(255,126,182,0.2);
+      margin-bottom: 14px;
+    }
+
+    .promise h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    .promise p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .gallery-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-sub {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .photo-card {
+      grid-column: span 4;
+      border-radius: 22px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      aspect-ratio: 4 / 5;
+      position: relative;
+      transform: translateY(0);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.26);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card::after {
+      content: "❤";
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      font-size: 16px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      padding: 10px 16px 0;
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-size: 18px;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .promise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 20px, 1120px);
+        padding-top: 20px;
+      }
+
+      .hero-text,
+      .section {
+        padding: 22px;
+      }
+
+      .photo-card {
+        grid-column: span 12;
+      }
+
+      .hero-photo {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="card hero-text">
+        <div class="badge">🌷 Зі святом весни, краси та ніжності</div>
+        <h1>
+          З <span class="gradient-text">8 березня</span>,
+          моя Булочка 💖
+        </h1>
+        <div class="lead">
+          Сьогодні я хочу просто обійняти тебе словами й сказати найголовніше: ти для мене дуже особлива. Ти робиш мій світ теплішим, світлішим і живішим. Я дуже сильно тебе люблю.
+        </div>
+
+        <div class="hero-note">
+          <div class="note-item">
+            <div class="note-icon">💌</div>
+            <div>Дякую тобі за твою ніжність, доброту, красу, підтримку і за ті емоції, які ти даруєш просто тим, що ти є.</div>
+          </div>
+          <div class="note-item">
+            <div class="note-icon">🤍</div>
+            <div>Мені дуже шкода, що зараз я не можу подарувати тобі щось одразу, як би мені хотілося.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hero-photo">
+        <div class="hero-photo-frame">
+          <img src="img/photo_2024-08-21_21-46-24.jpg" alt="Наше фото" />
+          <div class="overlay">
+            Для мене ти не просто кохана дівчина. Ти людина, яку хочеться берегти, радувати і робити щасливою.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section">
+      <h2>Від серця до серця</h2>
+      <div class="love-text">
+        Я люблю тебе по-справжньому. Люблю твою посмішку, твій голос, твій характер, твої емоції, твої дрібниці, які для мене зовсім не дрібниці. Ти дуже важлива для мене, і я хочу, щоб ти завжди відчувала, наскільки ти цінна, прекрасна і кохана. <br /><br />
+        І я хочу чесно сказати: вибач, що зараз не можу зробити подарунок так, як мені б хотілося. Але я обіцяю тобі дві речі вже цього місяця.
+      </div>
+
+      <div class="promise-grid">
+        <div class="promise">
+          <div class="num">01</div>
+          <h3>Подарую квіти 🌹</h3>
+          <p>
+            Не просто як формальність, а як маленький знак того, що ти для мене особлива, ніжна і дуже дорога.
+          </p>
+        </div>
+        <div class="promise">
+          <div class="num">02</div>
+          <h3>Поповню баланс 🎁</h3>
+          <p>
+            Поповню баланс на магазин <strong>Тєма</strong> або <strong>Сінсей</strong>, щоб ти могла вибрати собі щось приємне, красиве й саме те, що тобі захочеться.
+          </p>
+        </div>
+      </div>
+
+      <div class="signature">Люблю тебе ❤️</div>
+    </section>
+
+    <section class="card section">
+      <div class="gallery-head">
+        <div>
+          <h2 style="margin-bottom: 8px;">Моя кохана ✨</h2>
+        </div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+
+  </div>
+
+  <script>
+    // Замінюй тут на всі свої реальні фото з папки img
+    // Наприклад: 'img/1.jpg', 'img/2.jpg', 'img/3.jpg' ...
+    const PHOTO_PATHS = [
+      'img/photo_2024-03-10_12-17-18.jpg',
+      'img/photo_2024-07-26_22-26-10.jpg',
+      'img/photo_2024-07-27_17-53-23 (2).jpg',
+      'img/photo_2024-07-27_17-53-23.jpg',
+      'img/photo_2024-07-27_17-53-24 (2).jpg',
+      'img/photo_2024-07-27_17-53-24.jpg',
+      'img/photo_2024-07-27_17-53-25.jpg',
+      'img/photo_2024-08-21_21-46-24.jpg',
+      'img/photo_2024-08-21_21-46-25 (2).jpg',
+      'img/photo_2024-08-21_21-46-25.jpg',
+      'img/photo_2024-10-19_13-09-36.jpg',
+      'img/photo_2024-11-07_08-17-09.jpg',
+      'img/photo_2024-12-05_19-12-40.jpg',
+      'img/photo_2024-12-05_19-12-41 (2).jpg',
+      'img/photo_2024-12-05_19-12-41.jpg',
+      'img/photo_2024-12-05_19-12-52.jpg',
+      'img/photo_2024-12-05_19-12-53 (2).jpg',
+      'img/photo_2024-12-05_19-12-53 (3).jpg',
+      'img/photo_2024-12-05_19-12-53.jpg',
+      'img/photo_2024-12-05_19-12-56.jpg',
+      'img/photo_2024-12-05_19-13-36.jpg',
+      'img/photo_2024-12-05_19-16-44.jpg',
+      'img/photo_2024-12-06_18-08-38.jpg',
+      'img/photo_2025-01-06_12-34-21.jpg',
+      'img/photo_2025-02-25_14-50-34.jpg',
+      'img/photo_2025-03-11_13-27-18.jpg',
+      'img/photo_2025-03-11_15-30-43.jpg',
+      'img/photo_2025-04-10_20-31-19.jpg',
+      'img/photo_2025-05-26_19-46-43.jpg',
+      'img/photo_2025-12-25_20-57-25.jpg',
+      'img/photo_2025-12-25_20-57-28.jpg',
+      'img/photo_2026-02-16_17-06-33.jpg',
+      'img/photo_2026-03-04_17-48-02.jpg'
+    ];
+
+    const gallery = document.getElementById('gallery');
+
+    PHOTO_PATHS.forEach((src, index) => {
+      const card = document.createElement('div');
+      card.className = 'photo-card';
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Фото ${index + 1}`;
+      img.loading = 'lazy';
+
+      card.appendChild(img);
+      gallery.appendChild(card);
+    });
+
+    const hearts = document.getElementById('hearts');
+    const heartSymbols = ['❤', '💖', '💕', '💗'];
+
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (8 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      el.style.fontSize = (14 + Math.random() * 18) + 'px';
+      hearts.appendChild(el);
+    }
+  </script>
+</body>
+</html>
